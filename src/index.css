@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* === DriveIQ Design Tokens === */
+  /* Color: warm material darkness, brass as the only accent */
+  --color-ink-950: #0E0C0A;      /* base background — near-black, brown undertone */
+  --color-ink-900: #15120E;      /* base alt */
+  --color-ink-800: #1A1612;      /* raised surface (cards) */
+  --color-ink-700: #241F19;      /* raised surface, hover */
+  --color-hairline: #3A2F1F;     /* borders, dividers */
+  --color-bone: #E8DFC9;         /* primary text, warm off-white */
+  --color-bone-dim: #B7AD96;     /* secondary text */
+  --color-mute: #6B6358;         /* tertiary / disabled text */
+  --color-brass: #C8924A;        /* primary accent — aged brass */
+  --color-brass-bright: #E0AC61; /* brass, hover/active state */
+  --color-brass-dim: #8A6839;    /* brass, muted (icons, inactive) */
+  --color-danger: #B5543B;       /* warnings, alerts — rust-red, stays in palette family */
+  --color-good: #7A8B5C;         /* positive deltas — muted olive, stays warm */
+
+  /* Type */
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over */
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-ink-950);
+}
+
+/* Visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reduced motion respected globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Instrument numerals — used for the cost ledger and any odometer-style data */
+.tnum {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Thin brass hairline used between ledger segments / section dividers */
+.hairline {
+  background: linear-gradient(90deg, transparent, var(--color-hairline) 20%, var(--color-hairline) 80%, transparent);
+  height: 1px;
+}
